@@ -2,7 +2,7 @@
 
 The application turns a flat-lay garment and the supplied male mannequin into two aligned outputs: a mannequin PNG and a transparent garment PNG on the same 1122×1402 canvas.
 
-Phase 7 is complete: the assessment page uploads a garment, selects the mannequin, and shows job status, previews, and the quality report. A real run still fails while no free model is loaded.
+Phase 8 recorded the four priority garments. Each job failed because no provider is loaded, so there is still no try-on image. Machine checks and visual review are reported separately.
 
 ## Current decisions
 
@@ -95,6 +95,12 @@ python -m app.cli generate ^
 ```
 
 `generate` calls the same job service as the API. With the default provider it exits with status 1 and does not write a mannequin PNG. The mannequin path must be the locked reference file.
+
+```text
+python -m app.cli benchmark --provider none --output ..\storage\benchmarks
+```
+
+The benchmark command writes a quality report for the polo, half-zip, shorts, and trousers. It exits with status 1 when those runs do not produce an image.
 
 ## API
 

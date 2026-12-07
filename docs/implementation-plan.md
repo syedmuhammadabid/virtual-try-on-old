@@ -1,6 +1,6 @@
 # Implementation Plan
 
-Status: Phase 7 gate met on 7 December 2026. Phase 8 has not started.
+Status: Phase 8 gate met on 7 December 2026 as a measured blocker. Phase 9 has not started.
 
 Phase 1 evidence: Python 3.12.10 virtualenv, health CLI, and a compiled Next.js shell.
 
@@ -15,6 +15,8 @@ Phase 5 evidence: one garment layer is composited onto the real 1122×1402 manne
 Phase 6 evidence: API and CLI tests pass. Paid inference disabled produces a failed job and no deliverable PNG. A test-only provider can complete the pipeline, and its quality report is marked synthetic.
 
 Phase 7 evidence: Playwright 2 passed. The live page shows a failed job for provider `none`. A mocked completed job shows the gallery, checkerboard controls, quality report, and ZIP download.
+
+Phase 8 evidence: `storage/benchmarks/` has quality reports for midnight pique, burgundy fleece, forest technical shorts, and charcoal trousers. Each generation failed with `unavailable`. Machine checks are FAIL because they were not measured. Visual status is `REVIEW_REQUIRED`. No try-on PNG was written.
 
 ## Decisions recorded on 7 December 2026
 
@@ -131,7 +133,7 @@ Gate: met. Playwright ran 2 tests, both passed: a live upload ends in a failed j
 - Fix measured defects only. Re-run the affected tests.
 - Leave visual status at `REVIEW_REQUIRED` where a person still needs to look.
 
-Gate: quality reports exist for the benchmark set, with measured checks separated from visual review.
+Gate: met as far as the missing renders allow. The four priority garments have quality reports. Machine status is FAIL because no provider image existed. Visual status stays `REVIEW_REQUIRED`. No try-on PNG was written, and no extraction defect was available to fix.
 
 ### Phase 9 — Docker and docs
 

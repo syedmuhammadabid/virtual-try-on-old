@@ -17,7 +17,7 @@ export default defineConfig({
       command: `.venv\\Scripts\\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port ${apiPort}`,
       cwd: "..\\backend",
       url: `http://127.0.0.1:${apiPort}/api/v1/health`,
-      reuseExistingServer: false,
+      reuseExistingServer: !process.env.CI,
       timeout: 120000,
       env: {
         ...process.env,
@@ -25,9 +25,9 @@ export default defineConfig({
       },
     },
     {
-      command: `npm run dev -- --port ${webPort}`,
+      command: `node .\\node_modules\\next\\dist\\bin\\next dev --port ${webPort}`,
       url: `http://127.0.0.1:${webPort}`,
-      reuseExistingServer: false,
+      reuseExistingServer: !process.env.CI,
       timeout: 120000,
     },
   ],

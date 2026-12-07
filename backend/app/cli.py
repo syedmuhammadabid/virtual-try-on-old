@@ -11,6 +11,7 @@ from app.core.logging import configure_logging
 from app.domain.errors import IngestionError
 from app.pipeline.ingest import IncomingFile
 from app.providers.registry import select_provider
+from app.benchmark import run_benchmark
 from app.services.pipeline import run_job
 
 
@@ -24,6 +25,9 @@ def build_parser() -> argparse.ArgumentParser:
     generate.add_argument("--category", required=True)
     generate.add_argument("--output", required=True, type=Path)
     generate.add_argument("--provider", default="none")
+    benchmark = sub.add_parser("benchmark", help="Run the four priority garments and write quality reports.")
+    benchmark.add_argument("--output", required=True, type=Path)
+    benchmark.add_argument("--provider", default="none")
     return parser
 
 
@@ -38,6 +42,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if report.status == "ok" else 1
     if args.command == "generate":
         return _generate(args)
+    if args.command == "benchmark":
+        return _benchmark(args)
     return 2
 
 
@@ -76,6 +82,19 @@ def _generate(args: argparse.Namespace) -> int:
     json.dump(record.model_dump(), sys.stdout, indent=2)
     sys.stdout.write("\n")
     return 0 if record.status in {"review_required", "succeeded"} else 1
+
+
+def _benchmark(args: argparse.Namespace) -> int:
+    settings = get_settings().model_copy(
+        update={
+            "tryon_provider": args.provider,
+            "storage_dir": Path(args.output).resolve(),
+        }
+    )
+    reports = run_benchmark(settings, Path(args.output).resolve())
+    json.dump([report.model_dump() for report in reports], sys.stdout, indent=2)
+    sys.stdout.write("\n")
+    return 1 if any(report.machine_status == "FAIL" for report in reports) else 0
 
 
 def _emit_error(code: str, message: str) -> None:

@@ -8,14 +8,23 @@ Paid inference is refused. FASHN Try-On Max is documented below and will not be 
 
 ## Benchmark execution
 
-Not run. The provider adapter tests use an in-memory HTTP transport. A successful mock returns the bytes that the test itself put in the response. Those bytes are not a try-on of `midnight_pique.png`, `burgundy_fleece.png`, `forest_technical.png`, or `charcoal_flat_front.png`.
+The four priority garments were sent through the shared job service with provider `none` on 7 December 2026. Each job failed with `unavailable` before a provider image existed. Extraction and composite were not run. No mannequin, transparent, or overlay PNG was written. The original product files were not modified.
+
+Reports are in `storage/benchmarks/`:
+
+| Sample | Product | Machine status | Visual status |
+| --- | --- | --- | --- |
+| B1 | midnight_pique | FAIL | REVIEW_REQUIRED |
+| B2 | burgundy_fleece | FAIL | REVIEW_REQUIRED |
+| B3 | forest_technical | FAIL | REVIEW_REQUIRED |
+| B4 | charcoal_flat_front | FAIL | REVIEW_REQUIRED |
+
+Machine checks say they were not measured. Edge inspection and visual review stay `REVIEW_REQUIRED`. These reports are not quality scores for a generated try-on.
 
 Named blocker:
 
 - Paid calls are disabled, so Try-On Max cannot be used.
 - FASHN VTON v1.5 and Leffa are not loaded, and this machine has no CUDA GPU.
-
-No quality score is assigned.
 
 Research date: 7 December 2026.
 
