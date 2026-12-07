@@ -1,0 +1,47 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8765:8765"
+    environment:
+      ALLOW_PAID_INFERENCE: "false"
+      TRYON_BUDGET_USD: "0"
+      TRYON_PROVIDER: none
+      FASHN_API_KEY: ""
+      STORAGE_DIR: /opt/virtual-try-on/storage
+      ASSETS_DIR: /opt/virtual-try-on/assets
+      LOG_LEVEL: INFO
+    volumes:
+      - ./assets:/opt/virtual-try-on/assets:ro
+      - tryon-storage:/opt/virtual-try-on/storage
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/v1/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "3460:3460"
+    environment:
+      API_PROXY_TARGET: http://api:8765
+      PORT: "3460"
+      HOSTNAME: 0.0.0.0
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  tryon-storage:

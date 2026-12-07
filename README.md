@@ -2,7 +2,7 @@
 
 The application turns a flat-lay garment and the supplied male mannequin into two aligned outputs: a mannequin PNG and a transparent garment PNG on the same 1122×1402 canvas.
 
-Phase 8 recorded the four priority garments. Each job failed because no provider is loaded, so there is still no try-on image. Machine checks and visual review are reported separately.
+Phase 9 runs the API and web app with Docker Compose. The four priority garments still have no try-on image, because no provider is loaded. Machine checks and visual review are reported separately. See [docs/image-quality.md](docs/image-quality.md).
 
 ## Current decisions
 
@@ -15,7 +15,7 @@ Phase 8 recorded the four priority garments. Each job failed because no provider
 
 - Python 3.12 for the backend.
 - Node.js 20 or newer for the frontend shell.
-- Docker is installed and will be wired in Phase 9.
+- Docker with Compose, for the API and web services.
 - A CUDA GPU with at least 8 GB VRAM is required before FASHN VTON v1.5 can run. It is not required to install or test the skeleton.
 
 ## Installation
@@ -77,7 +77,19 @@ backend\.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 876
 
 ## Docker
 
-Not set up. Phase 9 adds Compose.
+From the repository root:
+
+```text
+docker compose up --build
+```
+
+The API listens on `http://127.0.0.1:8765`. Health is `GET /api/v1/health`. OpenAPI is `http://127.0.0.1:8765/docs`.
+
+The web app listens on `http://127.0.0.1:3460` and proxies `/api` to the `api` service. Paid inference stays off. Supplied images are mounted read-only from `assets/`. Generated files stay in the `tryon-storage` volume.
+
+There is no Redis service. Jobs run in the API process.
+
+Stop the stack with `docker compose down`. The storage volume remains until `docker compose down -v`.
 
 ## CLI
 
@@ -144,7 +156,7 @@ No model weights are downloaded. Provider selection defaults to `none`. `fashn_t
 - FASHN VTON v1.5 outputs 576×864, which is a different aspect ratio from the mannequin.
 - The default FASHN human parser is non-commercial and is not a project dependency.
 - Leffa weights are tied to non-commercial training datasets and stay research-only.
-- The web UI does not yet run the assessment workflow.
+- The web UI can upload a garment and show a failed job. It cannot show a try-on image until a local model runs.
 
 ## Design records
 

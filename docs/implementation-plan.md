@@ -1,6 +1,6 @@
 # Implementation Plan
 
-Status: Phase 8 gate met on 7 December 2026 as a measured blocker. Phase 9 has not started.
+Status: Phase 9 gate met on 7 December 2026. Phase 10 is blocked until a real try-on image exists.
 
 Phase 1 evidence: Python 3.12.10 virtualenv, health CLI, and a compiled Next.js shell.
 
@@ -17,6 +17,8 @@ Phase 6 evidence: API and CLI tests pass. Paid inference disabled produces a fai
 Phase 7 evidence: Playwright 2 passed. The live page shows a failed job for provider `none`. A mocked completed job shows the gallery, checkerboard controls, quality report, and ZIP download.
 
 Phase 8 evidence: `storage/benchmarks/` has quality reports for midnight pique, burgundy fleece, forest technical shorts, and charcoal trousers. Each generation failed with `unavailable`. Machine checks are FAIL because they were not measured. Visual status is `REVIEW_REQUIRED`. No try-on PNG was written.
+
+Phase 9 evidence: `docker compose up --build` serves `GET /api/v1/health` on port 8765 with status `ok`, writable storage, and the locked mannequin present. The web service on port 3460 returns 200 and proxies `/api/v1/health` to the API. Paid inference stays off. No Redis service. `docs/image-quality.md` records the executed checks.
 
 ## Decisions recorded on 7 December 2026
 
@@ -141,7 +143,7 @@ Gate: met as far as the missing renders allow. The four priority garments have q
 - README sections required by the brief: overview, requirements, install, environment, Docker, local dev, CLI, API, tests, model configuration, limitations.
 - `docs/image-quality.md` updated with the executed checks.
 
-Gate: `docker compose up` serves health. README matches the running commands.
+Gate: met. `docker compose up --build` serves health on port 8765, and the web app on port 3460 proxies that health check. README Docker commands match those ports. Redis was not added.
 
 ### Phase 10 — Demonstration
 
@@ -172,4 +174,4 @@ Add a dependency only when that phase starts.
 2. Paid benchmark rejected. Try-On Max will not be called.
 3. Mannequin confirmed: `assets/00_mannequin/men_mannequin.png`.
 
-Phase 1 is the active phase. Real inference waits for a free local model on a CUDA GPU.
+Phase 9 is complete. Phase 10 cannot start: the demonstration requires generated try-on images, and this machine still has no CUDA GPU and no paid inference. Real inference waits for a free local model on a CUDA GPU.

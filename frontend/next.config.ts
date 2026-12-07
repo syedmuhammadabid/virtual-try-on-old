@@ -1,13 +1,16 @@
 import type { NextConfig } from "next";
 
+const apiProxyTarget = process.env.API_PROXY_TARGET ?? "http://127.0.0.1:8765";
+
 const nextConfig: NextConfig = {
+  output: "standalone",
   reactStrictMode: true,
   allowedDevOrigins: ["127.0.0.1"],
   async rewrites() {
     return [
       {
         source: "/api/:path*",
-        destination: "http://127.0.0.1:8765/api/:path*",
+        destination: `${apiProxyTarget}/api/:path*`,
       },
     ];
   },
