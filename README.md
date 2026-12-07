@@ -2,7 +2,7 @@
 
 The application turns a flat-lay garment and the supplied male mannequin into two aligned outputs: a mannequin PNG and a transparent garment PNG on the same 1122×1402 canvas.
 
-Phase 3 is complete: provider selection, a Try-On Max adapter tested with mocked HTTP, and unavailable local adapters. No try-on image has been generated. The HTTP API, compositing, and the assessment UI are not built yet.
+Phase 4 is complete: garment alpha extraction on synthetic fixtures. No real try-on render exists, so edge appearance stays at review required. The HTTP API, compositing, and the assessment UI are not built yet.
 
 ## Current decisions
 

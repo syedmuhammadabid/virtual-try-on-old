@@ -1,12 +1,14 @@
 # Implementation Plan
 
-Status: Phase 3 gate met on 7 December 2026. Phase 4 has not started.
+Status: Phase 4 gate met on 7 December 2026. Phase 5 has not started.
 
 Phase 1 evidence: Python 3.12.10 virtualenv, health CLI, and a compiled Next.js shell.
 
 Phase 2 evidence: ingestion tests cover signatures, corrupt files, size limits, EXIF, path traversal, one primary garment, the category map, and the locked mannequin.
 
-Phase 3 evidence: `pytest` 30 passed, 1 deselected. The deselected test is `real_inference`. Mocked Try-On Max covers success, validation failure, a failed prediction, timeout, retry, and rate limiting. FASHN VTON v1.5 and Leffa report unavailable and return no image. No benchmark image was generated. Blocker: paid inference is refused, and this machine has no CUDA GPU.
+Phase 3 evidence: mocked Try-On Max and unavailable local adapters. No benchmark image was generated. Blocker: paid inference is refused, and this machine has no CUDA GPU.
+
+Phase 4 evidence: extraction fixture tests pass. There is no real try-on render, so masks are tested on drawn images. Machine checks can pass while edge inspection and visual status stay `REVIEW_REQUIRED`.
 
 ## Decisions recorded on 7 December 2026
 
@@ -90,7 +92,7 @@ Gate: met on the blocker path. Fixture tests pass. Real benchmark images were no
 - Separate functions: mask, refine, alpha, edge cleanup.
 - Tests: RGBA, transparent pixels exist, known openings stay open, opaque RGB preserved through the mask.
 
-Gate: fixture tests pass. On a real render, the report includes the edge-inspection status.
+Gate: met for fixtures. `pytest` is 35 passed, 1 deselected. No real render is available, so every extraction report keeps edge inspection and visual status at `REVIEW_REQUIRED`.
 
 ### Phase 5 — Composite and quality
 
