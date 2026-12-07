@@ -15,7 +15,7 @@ from app.pipeline.mannequin import MANNEQUIN_HEIGHT, MANNEQUIN_WIDTH
 from app.providers.base import TryOnProvider
 from app.providers.errors import ProviderError
 from app.providers.registry import select_provider
-from app.services.pipeline import DELIVERABLE_ROLES, apply_review, artifact_file, load_job, run_job
+from app.services.pipeline import DELIVERABLE_ROLES, apply_review, artifact_file, list_jobs, load_job, run_job
 
 router = APIRouter(prefix="/api/v1")
 
@@ -92,6 +92,11 @@ def mannequins(settings: Annotated[Settings, Depends(get_settings_dep)]) -> list
             available=settings.mannequin_path.is_file(),
         )
     ]
+
+
+@router.get("/jobs", response_model=list[JobView])
+def job_history(settings: Annotated[Settings, Depends(get_settings_dep)]) -> list[JobView]:
+    return [_view(record) for record in list_jobs(settings)]
 
 
 @router.post("/jobs", response_model=JobView, status_code=201)

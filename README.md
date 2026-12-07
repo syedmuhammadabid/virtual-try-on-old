@@ -2,7 +2,7 @@
 
 The application turns a flat-lay garment and the supplied male mannequin into two aligned outputs: a mannequin PNG and a transparent garment PNG on the same 1122×1402 canvas.
 
-Phase 6 is complete: the HTTP API and CLI share one pipeline. With paid inference disabled, a job fails and no success PNG is written. The assessment UI is not built yet.
+Phase 7 is complete: the assessment page uploads a garment, selects the mannequin, and shows job status, previews, and the quality report. A real run still fails while no free model is loaded.
 
 ## Current decisions
 
@@ -69,7 +69,11 @@ cd frontend
 npm run dev
 ```
 
-The shell is a status page. It does not upload garments yet.
+The page at `http://127.0.0.1:3460` proxies `/api` to the API on port 8765. Start the API first:
+
+```text
+backend\.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8765
+```
 
 ## Docker
 

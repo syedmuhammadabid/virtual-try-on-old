@@ -1,6 +1,6 @@
 # Implementation Plan
 
-Status: Phase 6 gate met on 7 December 2026. Phase 7 has not started.
+Status: Phase 7 gate met on 7 December 2026. Phase 8 has not started.
 
 Phase 1 evidence: Python 3.12.10 virtualenv, health CLI, and a compiled Next.js shell.
 
@@ -13,6 +13,8 @@ Phase 4 evidence: extraction fixture tests pass. There is no real try-on render,
 Phase 5 evidence: one garment layer is composited onto the real 1122×1402 mannequin. A mismatched layer is rejected instead of resized. Opaque RGB and overlay equality are tested, including a drifted pixel that fails. Visual status stays `REVIEW_REQUIRED`. The garment patch is synthetic, not a try-on render.
 
 Phase 6 evidence: API and CLI tests pass. Paid inference disabled produces a failed job and no deliverable PNG. A test-only provider can complete the pipeline, and its quality report is marked synthetic.
+
+Phase 7 evidence: Playwright 2 passed. The live page shows a failed job for provider `none`. A mocked completed job shows the gallery, checkerboard controls, quality report, and ZIP download.
 
 ## Decisions recorded on 7 December 2026
 
@@ -121,7 +123,7 @@ Gate: met. `pytest` is 47 passed, 1 deselected. With paid inference disabled, th
 - Dashboard, upload, detail images, mannequin and category and provider selection, job status, gallery, side-by-side, checkerboard, light and dark preview, overlay, zoom, single and zip download, quality report, history.
 - Playwright covers upload, status, result, download, and error state against the mocked or local API.
 
-Gate: Playwright run is executed and the result is reported. Browser pass on the upload-to-result flow.
+Gate: met. Playwright ran 2 tests, both passed: a live upload ends in a failed job when the provider is `none`, and a mocked completed job shows previews, the quality report, and a ZIP download. Visual review stays `REVIEW_REQUIRED`.
 
 ### Phase 8 — Hardening
 

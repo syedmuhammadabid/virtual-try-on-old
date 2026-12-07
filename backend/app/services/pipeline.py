@@ -85,6 +85,21 @@ def run_job(
     return record
 
 
+def list_jobs(settings: Settings) -> list[JobRecord]:
+    """Return saved jobs, newest first. Entries outside the jobs directory are ignored."""
+    root = (settings.storage_dir / "jobs").resolve()
+    if not root.is_dir():
+        return []
+    found: list[tuple[float, JobRecord]] = []
+    for path in root.glob("*/job.json"):
+        resolved = path.resolve()
+        if not resolved.is_relative_to(root):
+            continue
+        found.append((resolved.stat().st_mtime, JobRecord.model_validate_json(resolved.read_text(encoding="utf-8"))))
+    found.sort(key=lambda item: item[0], reverse=True)
+    return [record for _mtime, record in found]
+
+
 def load_job(settings: Settings, job_id: str) -> JobRecord:
     path = _job_path(settings, job_id)
     if not path.is_file():

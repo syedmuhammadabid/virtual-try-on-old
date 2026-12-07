@@ -141,6 +141,21 @@ def test_health_and_mannequin_do_not_expose_a_host_path(tmp_path: Path) -> None:
     assert "men_mannequin.png" not in combined
 
 
+def test_job_history_lists_a_failed_job(tmp_path: Path) -> None:
+    client = _client(_settings(tmp_path))
+    created = client.post(
+        "/api/v1/jobs",
+        files={"garment": ("midnight_pique.png", _png(), "image/png")},
+        data={"category": "polo", "mannequin_id": "men", "provider": "none"},
+    )
+    listing = client.get("/api/v1/jobs")
+
+    assert created.status_code == 201
+    assert listing.status_code == 200
+    assert created.json()["id"] in [item["id"] for item in listing.json()]
+    assert str(tmp_path) not in listing.text
+
+
 def test_corrupt_upload_is_rejected(tmp_path: Path) -> None:
     response = _client(_settings(tmp_path)).post(
         "/api/v1/jobs",
