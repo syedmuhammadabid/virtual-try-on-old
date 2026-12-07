@@ -1,6 +1,6 @@
 # Implementation Plan
 
-Status: Phase 4 gate met on 7 December 2026. Phase 5 has not started.
+Status: Phase 5 gate met on 7 December 2026. Phase 6 has not started.
 
 Phase 1 evidence: Python 3.12.10 virtualenv, health CLI, and a compiled Next.js shell.
 
@@ -9,6 +9,8 @@ Phase 2 evidence: ingestion tests cover signatures, corrupt files, size limits, 
 Phase 3 evidence: mocked Try-On Max and unavailable local adapters. No benchmark image was generated. Blocker: paid inference is refused, and this machine has no CUDA GPU.
 
 Phase 4 evidence: extraction fixture tests pass. There is no real try-on render, so masks are tested on drawn images. Machine checks can pass while edge inspection and visual status stay `REVIEW_REQUIRED`.
+
+Phase 5 evidence: one garment layer is composited onto the real 1122×1402 mannequin. A mismatched layer is rejected instead of resized. Opaque RGB and overlay equality are tested, including a drifted pixel that fails. Visual status stays `REVIEW_REQUIRED`. The garment patch is synthetic, not a try-on render.
 
 ## Decisions recorded on 7 December 2026
 
@@ -101,7 +103,7 @@ Gate: met for fixtures. `pytest` is 35 passed, 1 deselected. No real render is a
 - Pixel test: opaque garment RGB equals the mannequin output at the same coordinates.
 - Canvas test: both files are 1122×1402 when the supplied mannequin is selected.
 
-Gate: tests fail if the two outputs are built from different arrays or if a fully opaque pixel drifts.
+Gate: met. `pytest` covers the locked 1122×1402 canvas, rejection of a different layer size, and failure when an opaque pixel drifts. Visual status stays `REVIEW_REQUIRED`.
 
 ### Phase 6 — API and CLI
 

@@ -2,7 +2,7 @@
 
 The application turns a flat-lay garment and the supplied male mannequin into two aligned outputs: a mannequin PNG and a transparent garment PNG on the same 1122×1402 canvas.
 
-Phase 4 is complete: garment alpha extraction on synthetic fixtures. No real try-on render exists, so edge appearance stays at review required. The HTTP API, compositing, and the assessment UI are not built yet.
+Phase 5 is complete: one garment layer can be composited onto the locked 1122×1402 mannequin, with a quality report. The garment used in tests is synthetic, and visual review stays required. The HTTP API and the assessment UI are not built yet.
 
 ## Current decisions
 
