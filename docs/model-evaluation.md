@@ -6,6 +6,17 @@ Status: research complete. No inference has been run. No quality scores in this 
 
 Paid inference is refused. FASHN Try-On Max is documented below and will not be called. The free candidates are FASHN VTON v1.5 and, for research only, Leffa. Both need a CUDA GPU. This computer has no NVIDIA GPU, so the four-image benchmark has no legal free runner yet. Unavailable providers must fail the job. They must not return a stand-in image.
 
+## Benchmark execution
+
+Not run. The provider adapter tests use an in-memory HTTP transport. A successful mock returns the bytes that the test itself put in the response. Those bytes are not a try-on of `midnight_pique.png`, `burgundy_fleece.png`, `forest_technical.png`, or `charcoal_flat_front.png`.
+
+Named blocker:
+
+- Paid calls are disabled, so Try-On Max cannot be used.
+- FASHN VTON v1.5 and Leffa are not loaded, and this machine has no CUDA GPU.
+
+No quality score is assigned.
+
 Research date: 7 December 2026.
 
 Sources are official documentation, model cards, and repository licenses unless a secondary source is named. License notes are engineering records, not legal advice.

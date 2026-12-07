@@ -2,7 +2,7 @@
 
 The application turns a flat-lay garment and the supplied male mannequin into two aligned outputs: a mannequin PNG and a transparent garment PNG on the same 1122×1402 canvas.
 
-Phase 2 is complete: JPEG and PNG ingestion, category mapping, and the locked mannequin registry. The HTTP API, inference, compositing, and the assessment UI are not built yet.
+Phase 3 is complete: provider selection, a Try-On Max adapter tested with mocked HTTP, and unavailable local adapters. No try-on image has been generated. The HTTP API, compositing, and the assessment UI are not built yet.
 
 ## Current decisions
 
@@ -95,7 +95,7 @@ Tests must not call a paid API. A future `real_inference` marker will mark optio
 
 ## Model configuration
 
-No model weights are downloaded. Provider selection defaults to `none`. See [docs/model-evaluation.md](docs/model-evaluation.md).
+No model weights are downloaded. Provider selection defaults to `none`. `fashn_tryon_max` refuses to call the network while `ALLOW_PAID_INFERENCE` is false. `fashn_vton_15` and `leffa` report unavailable and do not return an image. See [docs/model-evaluation.md](docs/model-evaluation.md).
 
 ## Known limitations
 

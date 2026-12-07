@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     assets_dir: Path = Field(default_factory=lambda: repo_root() / "assets")
     mannequin_relative_path: str = "00_mannequin/men_mannequin.png"
     log_level: str = "INFO"
+    fashn_timeout_seconds: float = Field(default=60, gt=0)
+    fashn_max_retries: int = Field(default=3, ge=1, le=6)
 
     @field_validator("tryon_provider")
     @classmethod

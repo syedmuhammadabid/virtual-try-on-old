@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from app.core.config import Settings
+from app.providers.registry import inspect_provider
 
 
 class HealthReport(BaseModel):
@@ -17,6 +18,8 @@ class HealthReport(BaseModel):
     provider: str
     inference: Literal["unavailable"] = "unavailable"
     detail: str
+    provider_available: bool = False
+    provider_detail: str = ""
     warnings: list[str] = Field(default_factory=list)
 
 
@@ -32,8 +35,9 @@ def build_health(settings: Settings) -> HealthReport:
         warnings.append("Paid inference is enabled. This project decision keeps it off.")
     elif settings.tryon_budget_usd > 0:
         warnings.append("A spend budget is set and will not be used while paid inference is off.")
-    if settings.tryon_provider == "none":
-        warnings.append("No try-on provider is loaded.")
+    provider_health = inspect_provider(settings)
+    if not provider_health.available:
+        warnings.append(provider_health.detail)
 
     detail = (
         "Paid inference is disabled. No local model is loaded, so try-on generation is unavailable."
@@ -51,6 +55,8 @@ def build_health(settings: Settings) -> HealthReport:
         provider=settings.tryon_provider,
         detail=detail,
         warnings=warnings,
+        provider_available=provider_health.available,
+        provider_detail=provider_health.detail,
     )
 
 

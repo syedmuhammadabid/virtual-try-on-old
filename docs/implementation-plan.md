@@ -1,10 +1,12 @@
 # Implementation Plan
 
-Status: Phase 2 gate met on 7 December 2026. Phase 3 has not started.
+Status: Phase 3 gate met on 7 December 2026. Phase 4 has not started.
 
 Phase 1 evidence: Python 3.12.10 virtualenv, health CLI, and a compiled Next.js shell.
 
-Phase 2 evidence: `pytest` 20 passed. Coverage includes valid PNG, bad signatures, corrupt PNG, oversized files, edge limits, EXIF orientation, path traversal, one primary garment, the 11-category map, and the locked 1122×1402 mannequin.
+Phase 2 evidence: ingestion tests cover signatures, corrupt files, size limits, EXIF, path traversal, one primary garment, the category map, and the locked mannequin.
+
+Phase 3 evidence: `pytest` 30 passed, 1 deselected. The deselected test is `real_inference`. Mocked Try-On Max covers success, validation failure, a failed prediction, timeout, retry, and rate limiting. FASHN VTON v1.5 and Leffa report unavailable and return no image. No benchmark image was generated. Blocker: paid inference is refused, and this machine has no CUDA GPU.
 
 ## Decisions recorded on 7 December 2026
 
@@ -80,7 +82,7 @@ Gate: met. See the Phase 2 evidence at the top of this file.
 - Stub adapters for v1.5 and Leffa that report `unavailable` with a reason. They do not return images.
 - If the spend cap is approved: run B1–B4 from `docs/model-evaluation.md`, save raw outputs, fill the benchmark section with measured duration, credits, dimensions, and the human review sheet.
 
-Gate: fixture tests pass. Either four real raw images are on disk with a written review, or the phase stops on a named blocker (no key, no budget, or provider failure). No fabricated images.
+Gate: met on the blocker path. Fixture tests pass. Real benchmark images were not created because paid inference is refused and no CUDA GPU is available. No substitute image was written.
 
 ### Phase 4 — Extraction
 
