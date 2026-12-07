@@ -13,6 +13,7 @@ frontend/node_modules/
 frontend/e2e-storage/
 frontend/test-results/
 frontend/playwright-report/
+frontend/walkthrough/
 frontend/.next/
 frontend/out/
 frontend/tsconfig.tsbuildinfo
