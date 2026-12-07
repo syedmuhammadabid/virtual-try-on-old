@@ -1,0 +1,61 @@
+
+---
+description: Mandatory test and verification requirements
+alwaysApply: true
+---
+
+# Testing Rules
+
+Every feature must include relevant tests.
+
+## Backend
+
+Use Pytest and HTTPX.
+
+Test:
+- Validation.
+- API responses.
+- Provider adapters.
+- Failure handling.
+- Image-processing functions.
+- File handling.
+- CLI commands.
+
+## Image tests
+
+Test:
+- Image dimensions.
+- Alpha channel.
+- Transparency.
+- Pixel equality.
+- Garment bounding boxes.
+- Output integrity.
+- Overlay alignment.
+
+## Frontend
+
+Use Playwright for:
+- Upload workflows.
+- Mannequin selection.
+- Job status.
+- Result display.
+- Downloads.
+- Error states.
+
+## AI integration
+
+Normal automated tests must not require paid API calls.
+
+Mock external providers.
+
+Real inference tests must be explicitly marked and separately configured.
+
+## Completion
+
+After implementation:
+1. Run relevant tests.
+2. Fix failures.
+3. Report test results.
+4. Report untested areas.
+
+Never claim tests passed without executing them.

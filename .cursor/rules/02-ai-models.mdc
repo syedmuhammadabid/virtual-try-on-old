@@ -1,0 +1,61 @@
+
+---
+description: AI model selection, inference integration and licensing rules
+alwaysApply: true
+---
+
+# AI Model Rules
+
+## Model selection
+
+Evaluate models using the actual supplied dataset.
+
+Candidates:
+- FASHN Try-On Max.
+- FASHN VTON v1.5.
+- Leffa.
+- Additional candidates when justified.
+
+## Mandatory research
+
+Before integrating a model, verify:
+- Official documentation.
+- Repository.
+- Model-weight license.
+- Code license.
+- Commercial restrictions.
+- GPU requirements.
+- Supported input types.
+- Supported garment categories.
+- Inference cost.
+- Output quality.
+
+## Inference rules
+
+- Never assume a person-image model accepts a mannequin reference correctly.
+- Never claim support without a real inference test.
+- Never fabricate model output.
+- Never silently substitute a different model.
+- Record model version and configuration.
+- Record inference duration and cost where available.
+- Handle provider failures explicitly.
+
+## Provider architecture
+
+All providers must implement a common interface.
+
+Provider-specific HTTP requests must remain inside adapters.
+
+Support:
+- Timeouts.
+- Retries.
+- Rate limits.
+- Polling.
+- Structured exceptions.
+- Usage tracking.
+
+## Licensing
+
+Do not integrate non-commercial model weights into a commercial deployment without appropriate authorization.
+
+Keep a model license register in docs/model-evaluation.md.

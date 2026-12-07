@@ -1,0 +1,66 @@
+
+---
+description: Controls Cursor planning, implementation, verification and reporting
+alwaysApply: true
+---
+
+# Cursor Development Workflow
+
+## Before implementation
+
+1. Inspect relevant files.
+2. Read project documentation.
+3. Understand existing architecture.
+4. Identify dependencies.
+5. Identify risks.
+6. Create an implementation plan.
+
+## During implementation
+
+- Work in small, logical steps.
+- Follow project guardrails.
+- Keep changes focused.
+- Avoid unrelated refactoring.
+- Preserve existing functionality.
+- Update documentation.
+- Run relevant tests.
+
+## Before changing architecture
+
+Explain:
+- Existing implementation.
+- Proposed changes.
+- Reason for the change.
+- Potential impact.
+- Migration requirements.
+
+## When encountering problems
+
+Never hide failures.
+
+Explain:
+- What failed.
+- Why it failed.
+- What was investigated.
+- Available solutions.
+- Recommended next step.
+
+## Completion report
+
+For every implementation task, report:
+
+1. What was implemented.
+2. Files created or modified.
+3. Technical decisions.
+4. Tests executed.
+5. Test results.
+6. Known limitations.
+7. Remaining tasks.
+
+Do not mark incomplete work as complete.
+
+## Phase management
+
+Respect the implementation phases defined in the master project prompt.
+
+Do not skip mandatory model benchmarking or image-quality validation.

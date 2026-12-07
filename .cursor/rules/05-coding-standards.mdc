@@ -1,0 +1,45 @@
+
+---
+description: Code quality, maintainability and implementation conventions
+alwaysApply: true
+---
+
+# Coding Standards
+
+## Python
+
+- Use type hints.
+- Use Pydantic schemas.
+- Prefer small, focused functions.
+- Use structured logging.
+- Handle exceptions explicitly.
+- Follow PEP 8.
+- Use dependency injection where appropriate.
+- Avoid unnecessary abstractions.
+
+## TypeScript
+
+- Enable strict TypeScript.
+- Avoid any.
+- Use reusable components.
+- Separate API clients from UI components.
+- Validate external data.
+- Keep components focused.
+
+## General
+
+- Follow existing project conventions.
+- Avoid duplicated business logic.
+- Use descriptive naming.
+- Keep functions testable.
+- Avoid hardcoded secrets and paths.
+- Document non-obvious decisions.
+- Do not refactor unrelated modules.
+
+## Dependencies
+
+Before adding a dependency:
+1. Explain its purpose.
+2. Check whether an existing dependency already solves the problem.
+3. Check maintenance and licensing.
+4. Add only when justified.

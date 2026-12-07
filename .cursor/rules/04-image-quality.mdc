@@ -1,0 +1,68 @@
+
+---
+description: Enforces visual fidelity and automated output validation
+alwaysApply: true
+---
+
+# Image Quality Rules
+
+The visual output is the primary product.
+
+## Product fidelity
+
+Preserve:
+- Original garment colour.
+- Texture.
+- Patterns.
+- Branding.
+- Logos.
+- Seams.
+- Zippers.
+- Buttons.
+- Hardware.
+- Trims.
+- Closures.
+
+## Natural fit
+
+Check:
+- Shoulder alignment.
+- Collar placement.
+- Sleeve positioning.
+- Cuffs.
+- Waistband.
+- Garment proportions.
+- Folds.
+- Hem boundaries.
+
+## Transparent output
+
+Validate:
+- RGBA mode.
+- Actual transparent pixels.
+- Clean alpha edges.
+- No unwanted background residue.
+- No missing garment regions.
+
+## Pixel validation
+
+For fully opaque garment pixels:
+
+RGB(man­nequin_output) must equal RGB(transparent_output).
+
+Use the same canvas coordinates.
+
+## Quality reporting
+
+Report:
+- Dimension check.
+- Alpha check.
+- Pixel consistency.
+- Bounding box.
+- Edge inspection status.
+- Clipping status.
+- Overall validation result.
+
+Machine validation must not be presented as proof of visual correctness.
+
+Use REVIEW_REQUIRED when visual inspection is necessary.

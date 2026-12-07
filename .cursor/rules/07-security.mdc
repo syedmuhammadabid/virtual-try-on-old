@@ -1,0 +1,24 @@
+
+---
+description: Application security, uploads, secrets and storage safeguards
+alwaysApply: true
+---
+
+# Security Rules
+
+- Never commit API keys.
+- Never expose secrets to frontend code.
+- Use environment variables.
+- Maintain .env.example without real credentials.
+- Validate uploaded file content and signatures.
+- Restrict file sizes and image dimensions.
+- Sanitize filenames.
+- Prevent path traversal.
+- Use safe temporary directories.
+- Avoid exposing internal filesystem paths.
+- Do not trust client-provided MIME types.
+- Handle external API errors safely.
+- Avoid logging personal data or credentials.
+- Clean temporary files according to retention policies.
+
+Use secure defaults for Docker and deployment configuration.

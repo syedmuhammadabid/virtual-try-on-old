@@ -1,0 +1,52 @@
+
+---
+description: Image ingestion, segmentation, compositing and alpha extraction
+alwaysApply: true
+---
+
+# Image Processing Rules
+
+## Input handling
+
+- Accept JPEG and PNG.
+- Validate actual file signatures.
+- Reject corrupted images.
+- Enforce configurable limits.
+- Preserve original uploaded assets.
+- Normalize orientation using EXIF safely.
+- Record original dimensions.
+
+## Processing
+
+Use separate functions for:
+- Image validation.
+- Garment classification.
+- Garment segmentation.
+- Mask refinement.
+- Alpha extraction.
+- Edge refinement.
+- Compositing.
+- Output encoding.
+
+## Transparency
+
+- Use RGBA output.
+- Preserve genuine alpha transparency.
+- Do not simulate transparency using a white background.
+- Preserve garment openings and gaps.
+- Remove mannequin residue from the garment layer.
+- Avoid halos and jagged boundaries.
+
+## Alignment
+
+- Keep a single coordinate system.
+- Do not independently reposition output layers.
+- Do not resize the mannequin.
+- Derive both deliverables from the same garment rendering.
+- Preserve original canvas dimensions.
+
+## Intermediate files
+
+Preserve intermediate artifacts when useful for debugging.
+
+Never overwrite original input files.

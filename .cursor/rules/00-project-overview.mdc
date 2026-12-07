@@ -1,0 +1,46 @@
+
+---
+description: Core project objectives and non-negotiable assessment requirements
+alwaysApply: true
+---
+
+# Project Overview
+
+You are working on an AI Virtual Try-On Image Automation project.
+
+Primary objective:
+Convert flat-lay garment images into realistic mannequin images and accurately aligned transparent garment layers.
+
+## Priority order
+
+1. Product fidelity.
+2. Natural garment fit.
+3. Alpha transparency and edge quality.
+4. Pixel-level alignment.
+5. Automation reliability.
+6. Interface quality.
+
+## Non-negotiable requirements
+
+- Preserve the original mannequin canvas dimensions.
+- Never independently generate the mannequin and transparent outputs.
+- Never fabricate AI inference results.
+- Never use placeholder outputs as successful results.
+- Never silently alter garment colours or patterns.
+- Never silently change the mannequin pose.
+- Never claim a quality check passed without executing it.
+
+## Assessment categories
+
+Prioritize tops, zippered midlayers, shorts and trousers.
+
+Support other supplied categories through extensible architecture.
+
+## Development principles
+
+- Build incrementally.
+- Prefer maintainable solutions.
+- Avoid unnecessary complexity.
+- Preserve existing functionality.
+- Document architectural decisions.
+- Test before declaring completion.

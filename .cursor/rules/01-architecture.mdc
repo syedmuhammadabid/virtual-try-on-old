@@ -1,0 +1,60 @@
+
+---
+description: Enforces backend, frontend, AI and image-processing architecture
+alwaysApply: true
+---
+
+# Architecture Rules
+
+## Approved stack
+
+Frontend:
+- Next.js
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+
+Backend:
+- Python
+- FastAPI
+- Pydantic
+
+Image processing:
+- Pillow
+- OpenCV
+- NumPy
+
+Infrastructure:
+- Docker
+- Docker Compose
+
+Testing:
+- Pytest
+- HTTPX
+- Playwright
+
+## Architecture boundaries
+
+- Frontend must not implement core image-processing logic.
+- API routes must not contain AI provider implementation details.
+- AI providers must be isolated behind common interfaces.
+- Image-processing functions must be reusable independently.
+- Quality validation must be independent of frontend rendering.
+- CLI and API must reuse the same application services.
+
+## Dependency rules
+
+- Avoid circular imports.
+- Use dependency injection where appropriate.
+- Keep provider-specific dependencies isolated.
+- Do not introduce frameworks without justification.
+- Prefer explicit configuration over hidden global state.
+
+## Extensibility
+
+The application must support:
+- Multiple AI providers.
+- Multiple mannequin references.
+- Additional garment categories.
+- Local and hosted inference.
+- Different storage backends.
