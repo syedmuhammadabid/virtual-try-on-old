@@ -2,7 +2,7 @@
 
 The application turns a flat-lay garment and the supplied male mannequin into two aligned outputs: a mannequin PNG and a transparent garment PNG on the same 1122×1402 canvas.
 
-Phase 5 is complete: one garment layer can be composited onto the locked 1122×1402 mannequin, with a quality report. The garment used in tests is synthetic, and visual review stays required. The HTTP API and the assessment UI are not built yet.
+Phase 6 is complete: the HTTP API and CLI share one pipeline. With paid inference disabled, a job fails and no success PNG is written. The assessment UI is not built yet.
 
 ## Current decisions
 
@@ -77,11 +77,42 @@ Not set up. Phase 9 adds Compose.
 
 ## CLI
 
-`python -m app.cli health` prints the health report. `generate` arrives in Phase 6 and will use the same services as the API.
+From `backend`, using the virtualenv Python:
+
+```text
+python -m app.cli health
+
+python -m app.cli generate ^
+  --garment ..\assets\products\01_men_polo\midnight_pique.png ^
+  --mannequin ..\assets\00_mannequin\men_mannequin.png ^
+  --category polo ^
+  --provider none ^
+  --output ..\storage\outputs
+```
+
+`generate` calls the same job service as the API. With the default provider it exits with status 1 and does not write a mannequin PNG. The mannequin path must be the locked reference file.
 
 ## API
 
-A process-level health function exists. The HTTP API, including `GET /api/v1/health`, arrives in Phase 6. OpenAPI will be served by FastAPI at that point.
+Start the API from `backend`:
+
+```text
+python -m uvicorn app.main:app --reload
+```
+
+OpenAPI is at `http://127.0.0.1:8000/docs`.
+
+```text
+GET /api/v1/health
+GET /api/v1/mannequins
+POST /api/v1/jobs
+GET /api/v1/jobs/{job_id}
+GET /api/v1/jobs/{job_id}/results
+GET /api/v1/jobs/{job_id}/quality-report
+POST /api/v1/jobs/{job_id}/review
+```
+
+`POST /api/v1/jobs` accepts a garment file and the form fields `mannequin_id`, `category`, and `provider`. Responses use `code`, `message`, and `details`. They do not include host paths. A provider that cannot run returns a failed job and an empty artifact list.
 
 ## Testing
 

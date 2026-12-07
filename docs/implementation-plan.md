@@ -1,6 +1,6 @@
 # Implementation Plan
 
-Status: Phase 5 gate met on 7 December 2026. Phase 6 has not started.
+Status: Phase 6 gate met on 7 December 2026. Phase 7 has not started.
 
 Phase 1 evidence: Python 3.12.10 virtualenv, health CLI, and a compiled Next.js shell.
 
@@ -11,6 +11,8 @@ Phase 3 evidence: mocked Try-On Max and unavailable local adapters. No benchmark
 Phase 4 evidence: extraction fixture tests pass. There is no real try-on render, so masks are tested on drawn images. Machine checks can pass while edge inspection and visual status stay `REVIEW_REQUIRED`.
 
 Phase 5 evidence: one garment layer is composited onto the real 1122×1402 mannequin. A mismatched layer is rejected instead of resized. Opaque RGB and overlay equality are tested, including a drifted pixel that fails. Visual status stays `REVIEW_REQUIRED`. The garment patch is synthetic, not a try-on render.
+
+Phase 6 evidence: API and CLI tests pass. Paid inference disabled produces a failed job and no deliverable PNG. A test-only provider can complete the pipeline, and its quality report is marked synthetic.
 
 ## Decisions recorded on 7 December 2026
 
@@ -112,7 +114,7 @@ Gate: met. `pytest` covers the locked 1122×1402 canvas, rejection of a differen
 - HTTPX tests with a mocked provider.
 - CLI test on a fixture pipeline that does not call the network.
 
-Gate: API and CLI tests pass. A missing API key produces a failed job, not a PNG.
+Gate: met. `pytest` is 47 passed, 1 deselected. With paid inference disabled, the job fails and no mannequin, transparent, or overlay PNG is written. A fixture provider can publish files only inside tests, and the quality report marks that fixture as synthetic.
 
 ### Phase 7 — Web UI
 

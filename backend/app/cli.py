@@ -1,18 +1,29 @@
-"""Command line entry. Generation is intentionally absent until the pipeline exists."""
+"""Command line entry. Generation uses the same job service as the API."""
 
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from app.core.config import get_settings
 from app.core.health import build_health
 from app.core.logging import configure_logging
+from app.domain.errors import IngestionError
+from app.pipeline.ingest import IncomingFile
+from app.providers.registry import select_provider
+from app.services.pipeline import run_job
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("health", help="Print process health as JSON.")
+    generate = sub.add_parser("generate", help="Run the try-on pipeline.")
+    generate.add_argument("--garment", required=True, type=Path)
+    generate.add_argument("--mannequin", required=True, type=Path)
+    generate.add_argument("--category", required=True)
+    generate.add_argument("--output", required=True, type=Path)
+    generate.add_argument("--provider", default="none")
     return parser
 
 
@@ -25,7 +36,51 @@ def main(argv: list[str] | None = None) -> int:
         json.dump(report.model_dump(), sys.stdout, indent=2)
         sys.stdout.write("\n")
         return 0 if report.status == "ok" else 1
+    if args.command == "generate":
+        return _generate(args)
     return 2
+
+
+def _generate(args: argparse.Namespace) -> int:
+    settings = get_settings().model_copy(
+        update={
+            "tryon_provider": args.provider,
+            "storage_dir": Path(args.output).resolve(),
+        }
+    )
+    mannequin = Path(args.mannequin).resolve()
+    if mannequin != settings.mannequin_path.resolve():
+        _emit_error("mannequin_mismatch", "The mannequin does not match the locked reference.")
+        return 1
+    garment = Path(args.garment)
+    if not garment.is_file():
+        _emit_error("missing_garment", "The garment file could not be read.")
+        return 1
+    try:
+        record = run_job(
+            primary=IncomingFile(
+                filename=garment.name,
+                content=garment.read_bytes(),
+                content_type=None,
+                role="primary",
+            ),
+            details=[],
+            category=args.category,
+            mannequin_id="men",
+            settings=settings,
+            provider=select_provider(settings),
+        )
+    except IngestionError as exc:
+        _emit_error(exc.code, exc.message)
+        return 1
+    json.dump(record.model_dump(), sys.stdout, indent=2)
+    sys.stdout.write("\n")
+    return 0 if record.status in {"review_required", "succeeded"} else 1
+
+
+def _emit_error(code: str, message: str) -> None:
+    json.dump({"code": code, "message": message, "details": []}, sys.stdout, indent=2)
+    sys.stdout.write("\n")
 
 
 if __name__ == "__main__":

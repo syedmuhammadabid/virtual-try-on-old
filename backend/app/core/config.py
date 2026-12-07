@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     fashn_timeout_seconds: float = Field(default=60, gt=0)
     fashn_max_retries: int = Field(default=3, ge=1, le=6)
+    fashn_poll_interval_seconds: float = Field(default=3, ge=0)
+    fashn_max_polls: int = Field(default=20, ge=1, le=120)
 
     @field_validator("tryon_provider")
     @classmethod
